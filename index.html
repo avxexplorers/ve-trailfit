@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E2A26" />
+  <title>VE-TrailFit | Outdoor Calisthenics PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">ve</span><span class="brand-sub">trailfit</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language selector">
+      <button id="btn-es" class="lang-btn active" type="button">ES</button>
+      <button id="btn-en" class="lang-btn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Puerta de acceso con Correo + Código fijo del Explorers Pass -->
+    <section id="gate-view" class="card gate-card">
+      <p class="eyebrow" data-i18n="gateEyebrow">Beneficio exclusivo</p>
+      <h1 data-i18n="gateTitle">Activa tu acceso con Explorers Pass</h1>
+      <p class="muted" data-i18n="gateDesc">
+        Ingresa el correo registrado en VExplorers y el código alfanumérico fijo de tu tarjeta.
+      </p>
+
+      <form id="unlock-form" class="form">
+        <label for="email" data-i18n="emailLabel">Correo electrónico</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="nombre@correo.com" />
+
+        <label for="code" data-i18n="codeLabel">Código fijo de beneficios</label>
+        <input id="code" type="text" required maxlength="12" placeholder="Ej. 7K4M9P" />
+
+        <button class="btn-primary" type="submit" data-i18n="enterBtn">Entrar a VE-TrailFit</button>
+      </form>
+      <p id="gate-status" class="status" role="status"></p>
+      <a class="link-secondary" href="https://ve-explorers.vercel.app/" target="_blank" rel="noopener" data-i18n="getPassLink">
+        ¿Aún no tienes tu Explorers Pass? Consíguelo gratis
+      </a>
+    </section>
+
+    <!-- Aplicación principal -->
+    <section id="app-view" hidden>
+      <div class="week-header">
+        <div>
+          <p class="eyebrow" data-i18n="appEyebrow">Plan semanal outdoor</p>
+          <h1 data-i18n="appTitle">Entrena en casa para el fin de semana</h1>
+        </div>
+        <button id="logout-btn" class="btn-ghost" type="button" data-i18n="logoutBtn">Cambiar cuenta</button>
+      </div>
+
+      <nav id="day-tabs" class="day-tabs" aria-label="Días de entrenamiento"></nav>
+      <div id="day-summary" class="card day-summary"></div>
+      <div id="exercises-list" class="exercises-list"></div>
+    </section>
+  </main>
+
+  <!-- Temporizador de descanso flotante -->
+  <div id="rest-bar" class="rest-bar" hidden>
+    <span id="rest-label" data-i18n="restLabel">Descanso</span>
+    <strong id="rest-timer">00:30</strong>
+    <button id="rest-skip" class="btn-ghost" type="button" data-i18n="skipBtn">Saltar</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
