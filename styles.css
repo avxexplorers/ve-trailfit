@@ -250,3 +250,18 @@ input {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   z-index: 30;
 }
+.rest-bar[hidden] { display: none; }
+
+.exercise-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  animation: trailBreath 3.2s ease-in-out infinite;
+}
+
+@keyframes trailBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
