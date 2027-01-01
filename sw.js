@@ -1,10 +1,16 @@
-const CACHE_NAME = "ve-trailfit-v1";
+const CACHE_NAME = "ve-trailfit-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./squat.png",
+  "./lunge.png",
+  "./pushup.png",
+  "./plank.png",
+  "./birddog.png",
+  "./jumping-jacks.png"
 ];
 
 self.addEventListener("install", (event) => {
