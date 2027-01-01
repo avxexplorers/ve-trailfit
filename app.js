@@ -1,7 +1,16 @@
-const AUTH_ENDPOINT = ""; // Conecta aquí tu endpoint POST de VExplorers ({ email, code } -> { authorized: true/false })
+const AUTH_ENDPOINT = "";
 const SESSION_KEY = "ve_trailfit_session_v1";
 const PROGRESS_KEY = "ve_trailfit_progress_v1";
 const LANG_KEY = "ve_trailfit_lang_v1";
+
+const EXERCISE_IMAGES = {
+  legs: "./squat.png",
+  lunge: "./lunge.png",
+  upper: "./pushup.png",
+  core: "./plank.png",
+  birddog: "./birddog.png",
+  cardio: "./jumping-jacks.png"
+};
 
 const I18N = {
   es: {
@@ -42,21 +51,9 @@ const I18N = {
   }
 };
 
-function muscleSvg(group) {
-  const hi = (name) => (group === name ? 'class="muscle-highlight"' : 'fill="#1d4c45"');
-  return `
-    <svg width="110" height="140" viewBox="0 0 110 140" aria-hidden="true">
-      <circle cx="55" cy="18" r="10" fill="#2c665d"/>
-      <rect x="43" y="31" width="24" height="18" rx="6" ${hi("upper")}/>
-      <rect x="27" y="33" width="13" height="32" rx="6" ${hi("upper")}/>
-      <rect x="70" y="33" width="13" height="32" rx="6" ${hi("upper")}/>
-      <rect x="43" y="51" width="24" height="26" rx="5" ${hi("core")}/>
-      <rect x="41" y="79" width="12" height="36" rx="5" ${hi("legs")}/>
-      <rect x="57" y="79" width="12" height="36" rx="5" ${hi("legs")}/>
-      <rect x="41" y="117" width="12" height="14" rx="4" ${hi("mobility")}/>
-      <rect x="57" y="117" width="12" height="14" rx="4" ${hi("mobility")}/>
-    </svg>
-  `;
+function exerciseMedia(key, altText) {
+  const src = EXERCISE_IMAGES[key] || EXERCISE_IMAGES.legs;
+  return `<img class="exercise-img" src="${src}" alt="${altText}" loading="lazy" />`;
 }
 
 const PLAN = [
@@ -72,7 +69,7 @@ const PLAN = [
     exercises: [
       {
         id: "squat",
-        svg: "legs",
+        img: "legs",
         name: { es: "Sentadilla controlada", en: "Controlled Squat" },
         muscles: { es: "Cuádriceps y glúteos", en: "Quads & glutes" },
         how: {
@@ -84,7 +81,7 @@ const PLAN = [
       },
       {
         id: "lunge",
-        svg: "legs",
+        img: "lunge",
         name: { es: "Zancada atrás alterna", en: "Alternating Reverse Lunge" },
         muscles: { es: "Glúteos, cuádriceps y estabilidad", en: "Glutes, quads & balance" },
         how: {
@@ -108,7 +105,7 @@ const PLAN = [
     exercises: [
       {
         id: "pushup",
-        svg: "upper",
+        img: "upper",
         name: { es: "Flexiones (o inclinadas)", en: "Push-ups (or incline)" },
         muscles: { es: "Pecho, hombros y tríceps", en: "Chest, shoulders & triceps" },
         how: {
@@ -120,7 +117,7 @@ const PLAN = [
       },
       {
         id: "ytw",
-        svg: "upper",
+        img: "upper",
         name: { es: "Activación escapular Y-T-W", en: "Y-T-W Scapular Activation" },
         muscles: { es: "Espalda alta y hombros", en: "Upper back & shoulders" },
         how: {
@@ -144,7 +141,7 @@ const PLAN = [
     exercises: [
       {
         id: "plank",
-        svg: "core",
+        img: "core",
         name: { es: "Plancha frontal", en: "Front Plank" },
         muscles: { es: "Abdominales profundos y lumbar", en: "Deep abs & lower back" },
         how: {
@@ -156,7 +153,7 @@ const PLAN = [
       },
       {
         id: "birddog",
-        svg: "core",
+        img: "birddog",
         name: { es: "Bird-Dog", en: "Bird-Dog" },
         muscles: { es: "Core anti-rotación y espalda baja", en: "Anti-rotation core & spine" },
         how: {
@@ -180,7 +177,7 @@ const PLAN = [
     exercises: [
       {
         id: "hipflex",
-        svg: "mobility",
+        img: "legs",
         name: { es: "Movilidad de cadera y tobillo", en: "Hip & Ankle Mobility" },
         muscles: { es: "Flexores de cadera y tobillos", en: "Hip flexors & ankles" },
         how: {
@@ -204,7 +201,7 @@ const PLAN = [
     exercises: [
       {
         id: "jj",
-        svg: "legs",
+        img: "cardio",
         name: { es: "Jumping Jacks (o paso lateral)", en: "Jumping Jacks (or step-out)" },
         muscles: { es: "Cardio, hombros y gemelos", en: "Cardio, shoulders & calves" },
         how: {
@@ -306,7 +303,7 @@ function renderDay() {
     }).join("");
     return `
       <article class="card exercise-card">
-        <div class="svg-box">${muscleSvg(ex.svg)}</div>
+        <div class="svg-box">${exerciseMedia(ex.img, ex.name[lang])}</div>
         <div>
           <p class="eyebrow">${t("musclesLabel")}: ${ex.muscles[lang]}</p>
           <h2>${ex.name[lang]}</h2>
