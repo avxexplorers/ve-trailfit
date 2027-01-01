@@ -4,12 +4,12 @@ const PROGRESS_KEY = "ve_trailfit_progress_v1";
 const LANG_KEY = "ve_trailfit_lang_v1";
 
 const EXERCISE_IMAGES = {
-  legs: "./squat.png",
+  squat: "./squat.png",
   lunge: "./lunge.png",
-  upper: "./pushup.png",
-  core: "./plank.png",
+  pushup: "./pushup.png",
+  plank: "./plank.png",
   birddog: "./birddog.png",
-  cardio: "./jumping-jacks.png"
+  jacks: "./jumping-jacks.png"
 };
 
 const I18N = {
@@ -29,7 +29,8 @@ const I18N = {
     verifying: "Verificando credencial...",
     invalid: "No pudimos validar ese correo y código. Revisa tu Explorers Pass.",
     musclesLabel: "Músculos clave",
-    setPrefix: "Serie"
+    setPrefix: "Serie",
+    tempoLabel: "Ritmo: 3s control · 1s empuje"
   },
   en: {
     gateEyebrow: "Exclusive benefit",
@@ -47,13 +48,27 @@ const I18N = {
     verifying: "Verifying pass...",
     invalid: "We couldn't validate that email and code. Check your Explorers Pass.",
     musclesLabel: "Key muscles",
-    setPrefix: "Set"
+    setPrefix: "Set",
+    tempoLabel: "Tempo: 3s control · 1s drive"
   }
 };
 
-function exerciseMedia(key, altText) {
-  const src = EXERCISE_IMAGES[key] || EXERCISE_IMAGES.legs;
-  return `<img class="exercise-img" src="${src}" alt="${altText}" loading="lazy" />`;
+function exerciseMedia(ex, altText) {
+  const src = EXERCISE_IMAGES[ex.img] || EXERCISE_IMAGES.squat;
+  const zones = ex.zones[lang] || [];
+  const chips = zones
+    .map((z, idx) => `<button type="button" class="zone-chip ${idx === 0 ? "active" : ""}" data-zone="${z}">${z}</button>`)
+    .join("");
+  return `
+    <div class="media-stack">
+      <div class="media-frame anim-${ex.anim || "squat"} variant-${ex.variant || "base"}">
+        <img class="exercise-img" src="${src}" alt="${altText}" loading="lazy" />
+        <span class="muscle-beacon" aria-hidden="true"></span>
+        <span class="tempo-pill">${t("tempoLabel")}</span>
+      </div>
+      <div class="zone-chips" role="group" aria-label="${t("musclesLabel")}">${chips}</div>
+    </div>
+  `;
 }
 
 const PLAN = [
@@ -69,7 +84,10 @@ const PLAN = [
     exercises: [
       {
         id: "squat",
-        img: "legs",
+        img: "squat",
+        anim: "squat",
+        variant: "base",
+        zones: { es: ["Cuádriceps", "Glúteos", "Core"], en: ["Quads", "Glutes", "Core"] },
         name: { es: "Sentadilla controlada", en: "Controlled Squat" },
         muscles: { es: "Cuádriceps y glúteos", en: "Quads & glutes" },
         how: {
@@ -82,6 +100,9 @@ const PLAN = [
       {
         id: "lunge",
         img: "lunge",
+        anim: "lunge",
+        variant: "base",
+        zones: { es: ["Glúteos", "Cuádriceps", "Estabilidad"], en: ["Glutes", "Quads", "Balance"] },
         name: { es: "Zancada atrás alterna", en: "Alternating Reverse Lunge" },
         muscles: { es: "Glúteos, cuádriceps y estabilidad", en: "Glutes, quads & balance" },
         how: {
@@ -105,7 +126,10 @@ const PLAN = [
     exercises: [
       {
         id: "pushup",
-        img: "upper",
+        img: "pushup",
+        anim: "pushup",
+        variant: "base",
+        zones: { es: ["Pecho", "Hombros", "Tríceps"], en: ["Chest", "Shoulders", "Triceps"] },
         name: { es: "Flexiones (o inclinadas)", en: "Push-ups (or incline)" },
         muscles: { es: "Pecho, hombros y tríceps", en: "Chest, shoulders & triceps" },
         how: {
@@ -117,7 +141,10 @@ const PLAN = [
       },
       {
         id: "ytw",
-        img: "upper",
+        img: "pushup",
+        anim: "scapula",
+        variant: "scapula",
+        zones: { es: ["Escápulas", "Trapecio medio", "Postura"], en: ["Scapulae", "Mid traps", "Posture"] },
         name: { es: "Activación escapular Y-T-W", en: "Y-T-W Scapular Activation" },
         muscles: { es: "Espalda alta y hombros", en: "Upper back & shoulders" },
         how: {
@@ -141,7 +168,10 @@ const PLAN = [
     exercises: [
       {
         id: "plank",
-        img: "core",
+        img: "plank",
+        anim: "plank",
+        variant: "base",
+        zones: { es: ["Abdomen", "Lumbar", "Hombros"], en: ["Abs", "Lower back", "Shoulders"] },
         name: { es: "Plancha frontal", en: "Front Plank" },
         muscles: { es: "Abdominales profundos y lumbar", en: "Deep abs & lower back" },
         how: {
@@ -154,6 +184,9 @@ const PLAN = [
       {
         id: "birddog",
         img: "birddog",
+        anim: "birddog",
+        variant: "base",
+        zones: { es: ["Anti-rotación", "Glúteo", "Espalda baja"], en: ["Anti-rotation", "Glutes", "Lower back"] },
         name: { es: "Bird-Dog", en: "Bird-Dog" },
         muscles: { es: "Core anti-rotación y espalda baja", en: "Anti-rotation core & spine" },
         how: {
@@ -177,7 +210,10 @@ const PLAN = [
     exercises: [
       {
         id: "hipflex",
-        img: "legs",
+        img: "lunge",
+        anim: "mobility",
+        variant: "hips",
+        zones: { es: ["Flexores cadera", "Tobillos", "Psoas"], en: ["Hip flexors", "Ankles", "Psoas"] },
         name: { es: "Movilidad de cadera y tobillo", en: "Hip & Ankle Mobility" },
         muscles: { es: "Flexores de cadera y tobillos", en: "Hip flexors & ankles" },
         how: {
@@ -201,7 +237,10 @@ const PLAN = [
     exercises: [
       {
         id: "jj",
-        img: "cardio",
+        img: "jacks",
+        anim: "jacks",
+        variant: "base",
+        zones: { es: ["Cardio", "Hombros", "Gemelos"], en: ["Cardio", "Shoulders", "Calves"] },
         name: { es: "Jumping Jacks (o paso lateral)", en: "Jumping Jacks (or step-out)" },
         muscles: { es: "Cardio, hombros y gemelos", en: "Cardio, shoulders & calves" },
         how: {
@@ -303,7 +342,7 @@ function renderDay() {
     }).join("");
     return `
       <article class="card exercise-card">
-        <div class="svg-box">${exerciseMedia(ex.img, ex.name[lang])}</div>
+        <div class="svg-box">${exerciseMedia(ex, ex.name[lang])}</div>
         <div>
           <p class="eyebrow">${t("musclesLabel")}: ${ex.muscles[lang]}</p>
           <h2>${ex.name[lang]}</h2>
@@ -313,6 +352,14 @@ function renderDay() {
       </article>
     `;
   }).join("");
+
+  list.querySelectorAll(".zone-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const group = chip.closest(".zone-chips");
+      group.querySelectorAll(".zone-chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+    });
+  });
 
   list.querySelectorAll(".set-btn").forEach((btn) => {
     btn.addEventListener("click", () => toggleSet(btn.dataset.ex, Number(btn.dataset.i)));
